@@ -388,3 +388,9 @@ html.veira-day-mode .veira-template-card {--gallery-glow:color-mix(in srgb,var(-
 .veira-template-card .veira-template-footer {padding:10px 3px 0;}
 @media(hover:hover){.veira-template-card:has(button:hover){box-shadow:0 0 12px color-mix(in srgb,var(--workspace-accent) 23%,transparent),0 0 28px color-mix(in srgb,var(--workspace-accent) 14%,transparent);}.veira-template-card .veira-template-preview:hover{box-shadow:none;}}
 html.veira-day-mode .veira-template-card {background:var(--workspace-panel);box-shadow:0 2px 16px color-mix(in srgb,var(--workspace-accent) 15%,transparent);}
+
+/* Day mode must switch the document surface together with gallery text tokens. */
+html.veira-day-mode body,html.veira-day-mode #root,html.veira-day-mode #root > div {background-color:#f4efe5;color:#2c261c;}
+html.veira-day-mode .veira-gallery-tabs {background:#eee5d7;border-color:#c9b797;}
+html.veira-day-mode .veira-gallery-tabs button {color:#625543;}
+html.veira-day-mode .veira-gallery-tabs button[aria-pressed=true] {background:#fffaf0;color:#795900;}
