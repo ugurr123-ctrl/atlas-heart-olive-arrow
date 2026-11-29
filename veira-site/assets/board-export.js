@@ -1,9 +1,10 @@
+import { registerPlugin } from './capacitor-core.js';
 export async function exportBoardPng(canvas) {
   const name = `veira-pano-${Date.now()}.png`;
   const capacitor = window.Capacitor;
   if (capacitor?.isNativePlatform?.()) {
-    const filesystem = capacitor.registerPlugin('Filesystem');
-    const share = capacitor.registerPlugin('Share');
+    const filesystem = registerPlugin('Filesystem');
+    const share = registerPlugin('Share');
     const data = canvas.toDataURL('image/png').split(',')[1];
     const { uri } = await filesystem.writeFile({ path: `exports/${name}`, data, directory: 'CACHE', recursive: true });
     try {

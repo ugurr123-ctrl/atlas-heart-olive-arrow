@@ -1,9 +1,10 @@
+import { registerPlugin } from './capacitor-core.js';
 let plugin;
 
 export function nativeNotifications() {
   const capacitor = window.Capacitor;
   if (typeof capacitor?.isNativePlatform !== "function" || !capacitor.isNativePlatform()) return;
-  return plugin ??= capacitor.registerPlugin?.("LocalNotifications") ?? capacitor.Plugins?.LocalNotifications;
+  return plugin ??= registerPlugin("LocalNotifications");
 }
 
 export async function updateReminder(plugin, id, enabled, time) {

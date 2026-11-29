@@ -1,3 +1,4 @@
+import { registerPlugin } from './capacitor-core.js';
 import { androidTestMode } from './release-channel.js';
 export const premiumPlans = [
   { id: 'life.veira.premium.monthly', label: 'Aylık', price: '₺59,99', period: 'ay', basePlan: 'monthly' },
@@ -12,7 +13,7 @@ function billing() {
   if (isAndroidTest()) throw new Error('Test sürümünde satın alma kapalı.');
   const cap = window.Capacitor;
   if (!cap?.isNativePlatform?.()) throw new Error('Satın alma iPhone veya Android uygulamasında kullanılabilir.');
-  return cap.registerPlugin('NativePurchases');
+  return registerPlugin('NativePurchases');
 }
 export async function refreshPremium() {
   try {

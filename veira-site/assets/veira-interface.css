@@ -285,3 +285,19 @@ html.veira-day-mode .veira-goal-dialog :is([class*="text-[#e7c355]"], [class*="t
 .veira-premium-dialog button:focus-visible,.veira-premium-dialog a:focus-visible{outline:2px solid #e8ca79;outline-offset:3px}
 .veira-premium-dialog button:enabled{cursor:pointer}
 .veira-premium-dialog button:enabled:hover{filter:brightness(1.08)}
+
+/* Keep the document fixed to the device width; horizontal gestures belong to local lists. */
+html {width:100%;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body,#root {width:100%;min-width:0;max-width:100%;margin:0;overflow-x:clip;}
+.veira-app-content {width:100%;min-width:0;}
+.astro-tab-root,.astro-tab-root > div {box-sizing:border-box;width:100%;min-width:0;}
+.astro-tab-root .overflow-x-auto {width:100%;min-width:0;overscroll-behavior-x:contain;}
+.veira-astro-tabs button {min-width:0;white-space:normal;overflow-wrap:anywhere;}
+.veira-astro-profile > div {min-width:0;}
+.veira-astro-profile > div:first-child {flex:1;}
+.veira-astro-profile > div:last-child {flex-shrink:0;}
+@media(max-width:600px){input,select,textarea{font-size:16px;}}
+html.veira-ios {--veira-top-inset:max(44px,env(safe-area-inset-top,0px));}
+.veira-ios .veira-app-header {padding-top:var(--veira-top-inset);height:calc(4.5rem + var(--veira-top-inset));}
+.veira-ios .veira-app-content {padding-top:calc(4.5rem + var(--veira-top-inset) + .5rem);}
+.veira-toast {animation:none!important;max-width:100%;overflow-wrap:anywhere;}
