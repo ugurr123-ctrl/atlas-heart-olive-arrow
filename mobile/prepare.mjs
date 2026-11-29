@@ -16,3 +16,5 @@ await writeFile(entry, html.replace(/<script\b[^>]*\bsrc="\/registerSW\.js"[^>]*
 if (process.env.VEIRA_ANDROID_TEST === '1') {
   await writeFile(new URL('assets/release-channel.js', webDir), 'export const androidTestMode = true;\n');
 }
+
+await import("./background-config.mjs");
