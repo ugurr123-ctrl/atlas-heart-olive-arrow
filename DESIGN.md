@@ -7,3 +7,5 @@ Premium uses a compact native dialog with two equally sized monthly/yearly optio
 PNG export belongs to the board export service: native file/share sheet on phones, a PNG download in browsers. Cancellation produces no false success. Never grant Premium from localStorage.
 
 Board galleries share `BoardGalleryCard` and `.veira-template-card` in `veira-site/assets/veira-interface.css`. The existing `--workspace-accent` supplies a static 30% gold rim and 9% soft glow around previews; hover may strengthen it. No looping sparkle, blur filters or motion. Preview aspect ratios and layout remain fixed by the selected board format; light mode uses a quieter glow.
+
+Gallery refinement: the complete card (preview, title, format and actions) receives a static gold halo with two shadows at 16%/10% of the shared accent. Preview edge borders are removed. A subtle panel fill and 7px inner spacing separate cards without hard outlines.
