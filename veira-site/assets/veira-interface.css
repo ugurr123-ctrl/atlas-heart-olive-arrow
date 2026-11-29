@@ -335,3 +335,20 @@ html.veira-ios {--veira-top-inset:max(44px,env(safe-area-inset-top,0px));}
 
 .veira-size-selection {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;}
 .veira-size-selection h2 {margin:0;font-size:.85rem;line-height:1.4;font-weight:600;color:var(--workspace-muted);}
+
+/* A quiet gallery toolbar, sharing the shell's existing ink and gold. */
+.veira-gallery-nav {gap:12px;margin-top:8px;margin-bottom:16px;}
+.veira-gallery-tabs {flex:1;max-width:320px;display:grid;grid-template-columns:1fr 1fr;padding:3px;border:1px solid var(--workspace-border);border-radius:14px;background:color-mix(in srgb,var(--workspace-panel) 65%,transparent);}
+.veira-gallery-tabs button {padding:0 8px;min-height:44px;font-size:.76rem;font-weight:500;border-radius:10px;color:var(--workspace-muted);}
+.veira-gallery-tabs button[aria-pressed=true] {color:var(--workspace-accent);background:color-mix(in srgb,var(--workspace-accent) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--workspace-accent) 24%,transparent);font-weight:650;}
+.veira-gallery-size {display:inline-flex;align-items:center;justify-content:center;gap:5px;flex-shrink:0;min-height:44px;padding:0 10px;border:1px solid var(--workspace-border);border-radius:12px;background:transparent;color:var(--workspace-muted);font-size:.72rem;}
+.veira-gallery-size .material-symbols-outlined {font-size:17px;color:var(--workspace-accent);}
+.veira-gallery-size:hover {color:var(--workspace-ink);border-color:var(--workspace-accent);}
+.veira-gallery-nav button:focus-visible {outline:2px solid var(--workspace-accent);outline-offset:3px;}
+.veira-size-selection {margin-bottom:12px;}
+.veira-selected-format {display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:0;color:var(--workspace-muted);font-size:.72rem;line-height:1.5;}
+.veira-selected-format > span:last-child {font-size:.66rem;letter-spacing:.04em;opacity:.8;}
+.veira-template-filters {gap:6px;margin-bottom:16px;}
+.veira-template-filters button {min-height:44px;padding:0 11px;border-color:transparent;border-radius:10px;color:var(--workspace-muted);font-size:.73rem;font-weight:500;}
+.veira-template-filters button[aria-pressed=true] {background:var(--workspace-panel);border-color:var(--workspace-border);color:var(--workspace-ink);}
+@media(max-width:360px){.veira-gallery-nav{gap:8px}.veira-gallery-tabs button{font-size:.7rem;padding-inline:5px}.veira-gallery-size{font-size:.67rem;padding-inline:8px;gap:4px}}
