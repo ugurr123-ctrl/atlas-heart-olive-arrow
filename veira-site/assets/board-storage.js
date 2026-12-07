@@ -51,7 +51,7 @@ export async function readBoardPhoto(file) {
   }
 }
 
-export async function drawBoardPhotos(context, slots) {
+export async function drawBoardPhotos(context, slots, positions={}) {
   const sources = slots.filter(Boolean);
   if (!sources.length) return;
   const photos = await Promise.all(sources.map(source => loadImage(source, /^https?:/i.test(source))));
@@ -61,10 +61,11 @@ export async function drawBoardPhotos(context, slots) {
   const width = (936 - gap * (columns - 1)) / columns;
   const height = (860 - gap * (rows - 1)) / rows;
   photos.forEach((image, index) => {
-    const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+    const position=positions[index];
+    const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight)*(position?.zoom??1);
     const cropWidth = width / scale;
     const cropHeight = height / scale;
-    context.drawImage(image, (image.naturalWidth - cropWidth) / 2, (image.naturalHeight - cropHeight) / 2,
+    context.drawImage(image, (image.naturalWidth - cropWidth)*(position?.x??50)/100, (image.naturalHeight - cropHeight)*(position?.y??50)/100,
       cropWidth, cropHeight, 72 + (index % columns) * (width + gap),
       430 + Math.floor(index / columns) * (height + gap), width, height);
   });
@@ -128,7 +129,8 @@ export async function drawCollage(context, template, slots, text, width, height)
     const bottom = style === 2 ? edge * 3.5 : edge;
     const photoWidth = w - 2 * edge;
     const photoHeight = h - edge - bottom;
-    const scale = Math.max(photoWidth / sourceWidth, photoHeight / sourceHeight);
+    const position=text.photoPositions?.[index];
+    const scale = Math.max(photoWidth / sourceWidth, photoHeight / sourceHeight)*(position?.zoom??1);
     context.save();
     context.translate(tile.x * width / 100, tile.y * height / 100);
     context.rotate(tile.angle * Math.PI / 180);
@@ -136,7 +138,7 @@ export async function drawCollage(context, template, slots, text, width, height)
     if (edge) context.fillRect(-w / 2, -h / 2, w, h);
     const cropWidth = photoWidth / scale;
     const cropHeight = photoHeight / scale;
-    context.drawImage(image, left + (sourceWidth - cropWidth) / 2, top + (sourceHeight - cropHeight) / 2, cropWidth, cropHeight,
+    context.drawImage(image, left + (sourceWidth - cropWidth) * (position?.x??50)/100, top + (sourceHeight - cropHeight) * (position?.y??50)/100, cropWidth, cropHeight,
       -w / 2 + edge, -h / 2 + edge, photoWidth, photoHeight);
     context.restore();
   }

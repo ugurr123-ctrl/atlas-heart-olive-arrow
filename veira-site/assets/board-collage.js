@@ -10,13 +10,17 @@ export const collageThemes = [
   ["Yol Çağırıyor","Iceland Quiet Frames","#34495a","#e8edf1","Yeni yerler","Yola çık"],
   ["Sıcak Bir Yuva","Milan Apartment Bento","#654b44","#f7e4c8","Birlikte güzel","Evde huzur"],
   ["Bedenime İyi Bak","Bali Still Water","#51644b","#f1eaca","İyi hisset","Nefes al"],
-  ["Yıldızların Altında","Atlas Star Camp","#292740","#e6d9fb","Göğe bak","Büyük hayaller"]
+  ["Yıldızların Altında","Atlas Star Camp","#292740","#e6d9fb","Göğe bak","Büyük hayaller"],
+  ["Hayalimdeki Yaşam","Bali Still Water","#51644b","#f6e8cc","Bana iyi gelenler","Sevdiğim hayatı adım adım kuruyorum"],
+  ["Hayalimdeki Yuva","Milan Apartment Bento","#654b44","#f7e4c8","Kendi alanım","Kendimi ait hissettiğim bir ev"],
+  ["Kariyer Yolum","Wall Street Sovereign Wealth","#34495a","#f3e5cc","Yeni bir adım","Ürettiğim işlerle gurur duyuyorum"],
+  ["Keşfedeceğim Yerler","Amalfi Polaroids","#506959","#ffebcc","Yola çıkıyorum","Görmek istediğim yerlere yaklaşıyorum"]
 ];
 
 export function collageTemplates(templates) {
   return collageThemes.map(([name,source,paper,ink,tape,quote],index)=>{
     const original=templates.find(template=>template.name===source);
-    const companion=templates.find(template=>template.name===collageThemes[(index+1)%collageThemes.length][1]);
+    const companion=templates.find(template=>template.name===(index>=10?source:collageThemes[(index+1)%collageThemes.length][1]));
     const thumbnails=[...new Set([...original.imgs,...companion.imgs])].filter(photo=>hdPhotos[photo]).slice(0,12);
     return {
       ...original,id:"collage-"+index,num:"#"+(index+1),name,headline:name,tape,quote,
@@ -81,5 +85,7 @@ export const collageNotes = [
   ["Kahve molası","Bugün kendime iyi davranacağım"],["Yeşile yakın","Biraz daha açık hava"],
   ["Merakla keşfet","Yürüyerek keşfetmenin tadı"],["Denemeye devam","Kusursuz olmayı bekleme"],
   ["Bir bilet al","Yolda güzel şeyler var"],["Birlikte sofrada","En güzel anlar evde"],
-  ["İyi bir uyku","Kendine şefkat göster"],["Gece göğü","Hayallerime zaman ayırıyorum"]
+  ["İyi bir uyku","Kendine şefkat göster"],["Gece göğü","Hayallerime zaman ayırıyorum"],
+  ["Dengeli yaşam","Kendim için seçiyorum"],["Bir gün burada","Evde huzur, hayatta denge"],
+  ["Emek ve cesaret","Bugünün küçük adımı, yarının fırsatı"],["Yeni bir rota","Hayallerimin peşinden gidiyorum"]
 ];
