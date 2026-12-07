@@ -1,3 +1,4 @@
+import {lifePhotos} from './life-board-layout.js';
 import hdPhotos from "./board-collage-hd.js";
 
 export const collageThemes = [
@@ -28,7 +29,7 @@ export function collageTemplates(templates) {
       thumbnails,imgs:thumbnails.map(photo=>hdPhotos[photo])
     };
   });
-  return [{...designed[0],id:"collage-artwork-life",num:"#0",name:"Hayalimdeki Yaşam · Özgün",headline:"Hayalimdeki Yaşam",artwork:"/assets/hayalimdeki-yasam-original.png",imgs:["/assets/hayalimdeki-yasam-original.png"],thumbnails:["/assets/hayalimdeki-yasam-original.png"],badge:"Özgün tasarım",desc:"Aslı korunan görsel şablon",paper:"#f6e8cc"},...designed];
+  return [{...designed[0],id:"collage-life-editable",num:"#0",name:"Hayalimdeki Yaşam · Katmanlı",headline:"HAYALİMDEKİ\nYAŞAM",tape:"Kendime\nalan\naçıyorum",quote:"Yeni yerler,\nyeni\nbaşlangıçlar",layeredLife:true,imgs:lifePhotos,thumbnails:lifePhotos,badge:"Düzenlenebilir tasarım",paper:"#f6e8cc"},{...designed[0],archived:true,id:"collage-artwork-life",num:"#0",name:"Hayalimdeki Yaşam · Özgün",headline:"Hayalimdeki Yaşam",artwork:"/assets/hayalimdeki-yasam-original.png",imgs:["/assets/hayalimdeki-yasam-original.png"],thumbnails:["/assets/hayalimdeki-yasam-original.png"],badge:"Özgün tasarım",desc:"Aslı korunan görsel şablon",paper:"#f6e8cc"},...designed];
 }
 
 const portraitBands = [

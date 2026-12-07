@@ -1,3 +1,4 @@
+import {lifePhotos,lifeTiles,lifeTexts,lifeOverlay,lifeFit} from './life-board-layout.js';
 const boardPrefix = "veira_board_v1_";
 
 export function listBoards(storage) {
@@ -114,6 +115,7 @@ export async function drawBoardLayers(context, layers, width, height) {
 import { collageTiles, collageCaptions, collagePhoto, collageNotes } from "./board-collage.js";
 
 export async function drawCollage(context, template, slots, text, width, height) {
+  if(template.layeredLife)return drawLifeBoard(context,template,slots,text,width,height);
   const sources = slots.slice(0, template.imgs.length);
   const images = await Promise.all(sources.map(async source=>{const {url,crop}=collagePhoto(source);return {image:await loadImage(url),crop}}));
   const tiles = collageTiles(images.length, width / height, template.variant);
@@ -191,4 +193,30 @@ export async function drawCollage(context, template, slots, text, width, height)
     context.fillRect(-width*.085,-height*.014,width*.17,height*.028);
     context.restore();
   }
+}
+
+async function drawLifeBoard(context,template,slots,text,width,height){
+ await document.fonts.load('500 40px VeiraHand');
+ const fit=lifeFit(width,height);
+ context.fillStyle="#f6e8cc";context.fillRect(0,0,width,height);
+ context.save();context.translate(fit.x,fit.y);const w=fit.width,h=fit.height;
+ const photos=await Promise.all(lifeTiles.map(async(_,index)=>{const {url,crop}=collagePhoto(slots[index]??lifePhotos[index]);return {image:await loadImage(url),crop};}));
+ for(const [index,tile] of lifeTiles.entries()){
+  const {image,crop}=photos[index],position=text.photoPositions?.[index];
+  const [left,top,sw,sh]=crop??[0,0,image.width,image.height];
+  const dw=w*tile.w/100,dh=h*tile.h/100,scale=Math.max(dw/sw,dh/sh)*(position?.zoom??1),cw=dw/scale,ch=dh/scale;
+  context.drawImage(image,left+(sw-cw)*(position?.x??50)/100,top+(sh-ch)*(position?.y??50)/100,cw,ch,w*tile.x/100-dw/2,h*tile.y/100-dh/2,dw,dh);
+ }
+ const overlay=await loadImage(lifeOverlay);context.drawImage(overlay,0,0,w,h);
+ for(const item of lifeTexts){
+  const value=item.key==='headline'?text.headline:item.key==='tape'?text.tape:item.key==='quote'?text.quote:text.paperTexts?.[item.key]??item.value;
+  if(!value)continue;
+  const size=w*item.size/100,maxWidth=w*item.w/100,lineHeight=size*(item.serif?1.08:1.02);
+  context.save();context.translate(w*item.x/100,h*item.y/100);context.rotate(item.angle*Math.PI/180);
+  context.font=(item.serif?'400 ':'500 ')+size+'px '+(item.serif?'Georgia':'VeiraHand');
+  context.fillStyle='#302c13';context.textAlign='center';context.textBaseline='middle';
+  const lines=[];for(const paragraph of value.split('\n')){let line='';for(const word of paragraph.split(/\s+/)){const next=line?line+' '+word:word;if(line&&context.measureText(next).width>maxWidth){lines.push(line);line=word}else line=next;}lines.push(line);}
+  const visible=lines.slice(0,Math.max(1,Math.floor(h*item.h/100/lineHeight)));visible.forEach((line,index)=>context.fillText(line,0,(index-(visible.length-1)/2)*lineHeight,maxWidth));context.restore();
+ }
+ context.restore();
 }
