@@ -18,7 +18,7 @@ export const collageThemes = [
 ];
 
 export function collageTemplates(templates) {
-  return collageThemes.map(([name,source,paper,ink,tape,quote],index)=>{
+  const designed=collageThemes.map(([name,source,paper,ink,tape,quote],index)=>{
     const original=templates.find(template=>template.name===source);
     const companion=templates.find(template=>template.name===(index>=10?source:collageThemes[(index+1)%collageThemes.length][1]));
     const thumbnails=[...new Set([...original.imgs,...companion.imgs])].filter(photo=>hdPhotos[photo]).slice(0,12);
@@ -28,6 +28,7 @@ export function collageTemplates(templates) {
       thumbnails,imgs:thumbnails.map(photo=>hdPhotos[photo])
     };
   });
+  return [{...designed[0],id:"collage-artwork-life",num:"#0",name:"Hayalimdeki Yaşam · Özgün",headline:"Hayalimdeki Yaşam",artwork:"/assets/hayalimdeki-yasam-original.png",imgs:["/assets/hayalimdeki-yasam-original.png"],thumbnails:["/assets/hayalimdeki-yasam-original.png"],badge:"Özgün tasarım",desc:"Aslı korunan görsel şablon",paper:"#f6e8cc"},...designed];
 }
 
 const portraitBands = [

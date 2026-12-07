@@ -459,3 +459,5 @@ html.veira-day-mode .veira-editor-remove {color:#9b3028;}
  .veira-editor-panel{scroll-margin-top:calc(48svh + 5rem + env(safe-area-inset-top));}
  html.veira-day-mode .veira-editor-canvas-area{background:#f4efe5;}
 }
+.veira-artwork-original{width:100%;height:100%;background:#f6e8cc;overflow:hidden;}
+.veira-artwork-original img{display:block;width:100%;height:100%;object-fit:contain;max-width:none;}
