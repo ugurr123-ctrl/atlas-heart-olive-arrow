@@ -38,7 +38,7 @@ workflows:
             exit 1
           fi
           xcrun agvtool new-version -all "$PROJECT_BUILD_NUMBER"
-          xcrun agvtool new-marketing-version "1.2"
+          xcrun agvtool new-marketing-version "1.3"
           xcode-project use-profiles
           xcode-project build-ipa --project App.xcodeproj --scheme App
     artifacts:

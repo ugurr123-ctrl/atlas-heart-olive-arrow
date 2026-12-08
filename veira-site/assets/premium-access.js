@@ -7,7 +7,7 @@ export const premiumPlans = [
 let active = false;
 export const isAndroidTest = () => androidTestMode && window.Capacitor?.getPlatform?.() === 'android';
 export const hasPremium = () => isAndroidTest() || active;
-export const isFreeTemplate = template => ['collage-0', 'collage-1', 'collage-2'].includes(template?.id);
+export const isFreeTemplate = template => ['dream-layered-1', 'dream-layered-2', 'collage-0'].includes(template?.id);
 export function requestPremium() { if (isAndroidTest()) return; window.dispatchEvent(new Event('veira:premium-open')); }
 function billing() {
   if (isAndroidTest()) throw new Error('Test sürümünde satın alma kapalı.');
