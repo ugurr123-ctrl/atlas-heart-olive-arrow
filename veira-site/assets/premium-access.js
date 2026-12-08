@@ -5,6 +5,7 @@ export const premiumPlans = [
   { id: 'life.veira.premium.yearly', label: 'Yıllık', price: '₺499,99', period: 'yıl', basePlan: 'yearly' }
 ];
 let active = false;
+let storePlugin;
 export const isAndroidTest = () => androidTestMode && window.Capacitor?.getPlatform?.() === 'android';
 export const hasPremium = () => isAndroidTest() || active;
 export const isFreeTemplate = template => ['dream-layered-1', 'dream-layered-2', 'collage-0'].includes(template?.id);
@@ -13,7 +14,7 @@ function billing() {
   if (isAndroidTest()) throw new Error('Test sürümünde satın alma kapalı.');
   const cap = window.Capacitor;
   if (!cap?.isNativePlatform?.()) throw new Error('Satın alma iPhone veya Android uygulamasında kullanılabilir.');
-  return registerPlugin('NativePurchases');
+  return storePlugin ??= registerPlugin('NativePurchases');
 }
 export async function refreshPremium() {
   try {
