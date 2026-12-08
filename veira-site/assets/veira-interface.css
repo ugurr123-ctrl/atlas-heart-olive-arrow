@@ -463,9 +463,11 @@ html.veira-day-mode .veira-editor-remove {color:#9b3028;}
 .veira-artwork-original img{display:block;width:100%;height:100%;object-fit:contain;max-width:none;}
 @font-face{font-family:VeiraHand;src:url('/assets/local/caveat-variable.ttf') format('truetype');font-weight:400 700;font-display:swap;}
 .veira-life-board{position:relative;width:100%;height:100%;overflow:hidden;background:#f6e8cc;}
-.veira-life-stage{position:absolute;container-type:inline-size;overflow:hidden;}
+.veira-life-stage{position:absolute;container-type:size;overflow:hidden;}
 .veira-life-photo{position:absolute;transform:translate(-50%,-50%);padding:0!important;min-height:0!important;border:0!important;border-radius:0!important;overflow:hidden;background:#e7dcc7;}
 .veira-life-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;}
+.veira-life-material{position:absolute;pointer-events:none;z-index:2;}
 .veira-life-writing{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;white-space:pre-line;overflow:hidden;color:#302c13;z-index:3;pointer-events:none;font-family:VeiraHand,cursive;font-weight:500;line-height:1.02;}
 .veira-life-heading{font-family:Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.025em;}
 .veira-life-photo.veira-photo-selected{outline:3px solid #b48e35;outline-offset:-3px;}
+.veira-life-framed:after{content:"";position:absolute;inset:0;pointer-events:none;border:.35cqw solid var(--frame-color,#f3e9d8);}

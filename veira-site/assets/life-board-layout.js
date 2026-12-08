@@ -1,3 +1,4 @@
+import {dreamDesign} from './dream-board-layouts.js';
 export const lifeRatio=1199/1312;
 export const lifeOverlay='/assets/life-paper-overlay.png';
 const image='/assets/hayalimdeki-yasam-original.png';
@@ -23,3 +24,6 @@ export const lifeTexts=[
  {key:'wish',label:'Alt kâğıt notu',value:'Küçük adımlar,\nbüyük\nhayaller',x:63,y:83,w:18,h:14,size:3.4,angle:-9}
 ];
 export function lifeFit(width,height){const ratio=width/height;const w=ratio>lifeRatio?height*lifeRatio:width;const h=w/lifeRatio;return {x:(width-w)/2,y:(height-h)/2,width:w,height:h};}
+
+export function layeredDesign(template,ratio){return dreamDesign(template,ratio)??{photos:lifePhotos,tiles:lifeTiles,texts:lifeTexts,overlay:lifeOverlay,background:'#f6e8cc',fill:false};}
+export function layeredFit(template,width,height){return dreamDesign(template)?{x:0,y:0,width,height}:lifeFit(width,height);}

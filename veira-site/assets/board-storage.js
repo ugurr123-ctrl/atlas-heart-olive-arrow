@@ -1,4 +1,4 @@
-import {lifePhotos,lifeTiles,lifeTexts,lifeOverlay,lifeFit} from './life-board-layout.js';
+import {layeredDesign,layeredFit} from './life-board-layout.js';
 const boardPrefix = "veira_board_v1_";
 
 export function listBoards(storage) {
@@ -197,24 +197,28 @@ export async function drawCollage(context, template, slots, text, width, height)
 
 async function drawLifeBoard(context,template,slots,text,width,height){
  await document.fonts.load('500 40px VeiraHand');
- const fit=lifeFit(width,height);
- context.fillStyle="#f6e8cc";context.fillRect(0,0,width,height);
+ const design=layeredDesign(template,width/height),lifeTiles=design.tiles,lifePhotos=design.photos,lifeTexts=design.texts,lifeOverlay=design.overlay;
+ const fit=layeredFit(template,width,height);
+ context.fillStyle=design.background;context.fillRect(0,0,width,height);
  context.save();context.translate(fit.x,fit.y);const w=fit.width,h=fit.height;
  const photos=await Promise.all(lifeTiles.map(async(_,index)=>{const {url,crop}=collagePhoto(slots[index]??lifePhotos[index]);return {image:await loadImage(url),crop};}));
  for(const [index,tile] of lifeTiles.entries()){
   const {image,crop}=photos[index],position=text.photoPositions?.[index];
   const [left,top,sw,sh]=crop??[0,0,image.width,image.height];
   const dw=w*tile.w/100,dh=h*tile.h/100,scale=Math.max(dw/sw,dh/sh)*(position?.zoom??1),cw=dw/scale,ch=dh/scale;
-  context.drawImage(image,left+(sw-cw)*(position?.x??50)/100,top+(sh-ch)*(position?.y??50)/100,cw,ch,w*tile.x/100-dw/2,h*tile.y/100-dh/2,dw,dh);
+  context.save();context.translate(w*tile.x/100,h*tile.y/100);context.rotate((tile.angle??0)*Math.PI/180);
+  context.drawImage(image,left+(sw-cw)*(position?.x??50)/100,top+(sh-ch)*(position?.y??50)/100,cw,ch,-dw/2,-dh/2,dw,dh);if(design.framed){context.strokeStyle=design.paper;context.lineWidth=w*.0035;context.strokeRect(-dw/2,-dh/2,dw,dh);}context.restore();
  }
  const overlay=await loadImage(lifeOverlay);context.drawImage(overlay,0,0,w,h);
+ for(const item of design.materials??[]){const {url,crop}=collagePhoto(item.src),image=await loadImage(url);const [sx,sy,sw,sh]=crop;const dw=w*item.w/100,dh=h*item.h/100,scale=Math.max(dw/sw,dh/sh),cw=dw/scale,ch=dh/scale;context.save();context.translate(w*item.x/100,h*item.y/100);context.rotate(item.angle*Math.PI/180);context.drawImage(image,sx+(sw-cw)/2,sy+(sh-ch)/2,cw,ch,-dw/2,-dh/2,dw,dh);context.restore();}
  for(const item of lifeTexts){
-  const value=item.key==='headline'?text.headline:item.key==='tape'?text.tape:item.key==='quote'?text.quote:text.paperTexts?.[item.key]??item.value;
+  const raw=item.key==='headline'?text.headline:item.key==='tape'?text.tape:item.key==='quote'?text.quote:text.paperTexts?.[item.key]??item.value;
+  const value=item.bakedHeart&&raw===item.value?raw.replace(/♡/g,'').trim():raw;
   if(!value)continue;
-  const size=w*item.size/100,maxWidth=w*item.w/100,lineHeight=size*(item.serif?1.08:1.02);
+  const size=design.fill?Math.min(w*item.size/100,h*item.h/100/Math.max(1,String(value).split("\n").length)/1.1):w*item.size/100,maxWidth=w*item.w/100,lineHeight=size*(item.serif?1.08:1.02);
   context.save();context.translate(w*item.x/100,h*item.y/100);context.rotate(item.angle*Math.PI/180);
-  context.font=(item.serif?'400 ':'500 ')+size+'px '+(item.serif?'Georgia':'VeiraHand');
-  context.fillStyle='#302c13';context.textAlign='center';context.textBaseline='middle';
+  context.font=(item.serif?(template.dreamIndex===2?'700 ':'400 '):'500 ')+size+'px '+(item.serif?'Georgia':'VeiraHand');
+  context.fillStyle=item.color??'#302c13';context.textAlign='center';context.textBaseline='middle';
   const lines=[];for(const paragraph of value.split('\n')){let line='';for(const word of paragraph.split(/\s+/)){const next=line?line+' '+word:word;if(line&&context.measureText(next).width>maxWidth){lines.push(line);line=word}else line=next;}lines.push(line);}
   const visible=lines.slice(0,Math.max(1,Math.floor(h*item.h/100/lineHeight)));visible.forEach((line,index)=>context.fillText(line,0,(index-(visible.length-1)/2)*lineHeight,maxWidth));context.restore();
  }

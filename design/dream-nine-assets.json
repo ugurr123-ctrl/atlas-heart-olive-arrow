@@ -1,0 +1,70 @@
+{
+  "tool": "Built-in image_gen",
+  "approvedReference": "design/references/nine-approved.png",
+  "photography": {
+    "layout": "Exactly 4×4 clean photographs, equal cells, no gutters, no text, no paper, no frames, no logos. Portrait 4:5 photographic source atlas; subjects centered in their cell.",
+    "sets": [
+      {
+        "name": "Doğal ve Katmanlı",
+        "asset": "veira-site/assets/dream-boards/photos-1.png",
+        "scenes": "Warm natural olive, ivory, sunlit Mediterranean analogue photographs: smiling curly-haired woman with flowers, rustic stone cottage, sunny garden breakfast, home office with books, woman floating in turquoise water, yoga at sunset, friends laughing, fresh salad bowl, hikers in mountains, houseplants, soft linen bedroom, daisies, coffee and book, citrus garden, hand writing journal, seaside sunset."
+      },
+      {
+        "name": "Pembe Günlük",
+        "asset": "veira-site/assets/dream-boards/photos-2.png",
+        "scenes": "Dusty pink burgundy soft romantic photo diary: peonies on a table, open journal, woman stretching, sunlit linen bedroom, Paris Eiffel tower with cherry blossoms, latte art coffee, smiling female graduate, pink tulips, sunset beach silhouette, girlfriends laughing, bicycle in Amsterdam, woman hiking, airplane sunset wing, watercolor notebook, cozy window breakfast, pink seaside flowers."
+      },
+      {
+        "name": "Dergi Kupürleri",
+        "asset": "veira-site/assets/dream-boards/photos-3.png",
+        "scenes": "Black and white analogue fashion editorial with selective red and warm photo inserts: stylish woman in black sunglasses, skyscrapers, female runner, architecture desk workspace, classical marble statue head, woman reading, coastal Italian village, friends sharing long garden dinner, couple kissing, woman meditating by ocean, vintage camera closeup, brick loft, street cafe, creative hands drawing, girl laughing, dramatic ocean."
+      },
+      {
+        "name": "Mavi Rotalar",
+        "asset": "veira-site/assets/dream-boards/photos-4.png",
+        "scenes": "Cobalt blue denim sand and Mediterranean travel documentary: Lisbon tram, Amalfi coastline, airplane wing over clouds, woman by train window, bougainvillea on a stone home, turquoise swimming water, bicycle at sea, busy seaside old town, vintage map closeup with no legible words, woman hiker in mountains, girlfriends at outdoor cafe, espresso overlooking blue ocean, sailing boats, linen bed, sunny lemon market, journal on a beach."
+      },
+      {
+        "name": "Sakin ve Yeşil",
+        "asset": "veira-site/assets/dream-boards/photos-5.png",
+        "scenes": "Sage forest olive warm ivory botanical slow life: hammock under tree, woman drinking tea, salad bowl, greenhouse table, four friends walking forest trail, woman watering houseplants, hands holding book, rustic vine-covered stone cottage, vegetable basket, golden retriever in garden, meadow picnic, botanical daisies, woman doing yoga by forest window, sage linen bed, flower garden, green coastline."
+      },
+      {
+        "name": "Anı Defteri",
+        "asset": "veira-site/assets/dream-boards/photos-6.png",
+        "scenes": "Honey amber faded brown authentic 35mm film photography: Venice warm sunset, friends at candlelit dinner, happy couple portrait, wildflower meadow, rustic cottage window at night, three friends laughing, open road, golden retriever, warm lake sunset, old cozy cottage, driving through country roads, camping tent at dusk, hands holding camera, brown journal on table, friends seaside, family picnic."
+      },
+      {
+        "name": "Renkli Cesaret",
+        "asset": "veira-site/assets/dream-boards/photos-7.png",
+        "scenes": "Bright butter yellow cobalt blue coral sunny creative photographs: curly-haired woman smiling, artist paintbrushes covered in colorful paints, surfer riding blue wave, colorful Positano town, potter hands shaping clay, pencils and art supplies, woman reading in garden, yellow blue patterned tablecloth, sailboat on sunny sea, friends laughing in sunglasses, hiker in yellow jacket, runner on beach, basket of lemons, pink blue architecture, musician with guitar, colorful healthy salad."
+      },
+      {
+        "name": "Siyah Beyaz Hayaller",
+        "asset": "veira-site/assets/dream-boards/photos-8.png",
+        "scenes": "Rich black and white silver gelatin personal documentary photography, high tonal quality: woman smiling with eyes closed, creative desk and laptop, old European street, woman standing by sea, dancer in minimal studio, cliff waves, friends laughing, quiet reading nook, golden retriever portrait, classic camera closeup, couple embracing, whitewashed coast, ocean landscape, hands working pottery, trees in morning fog, woman hiking."
+      },
+      {
+        "name": "Gece ve Yeni Başlangıçlar",
+        "asset": "veira-site/assets/dream-boards/photos-9.png",
+        "scenes": "Navy lavender silver cream nocturnal analog photography: starry night sky, Milky Way landscape, full moon over hills, man looking through telescope, warm lamp on desk journal, city at twilight, cozy linen bed at night, woman looking through airplane window at dusk, mountain sunset, two friends with arms raised on ridge, glowing camp tent, forest cabin at night, campfire gathering of friends, beach lavender sunset, candle and tea by window, desert night sky."
+      }
+    ]
+  },
+  "materials": {
+    "instruction": "For each numbered panel in the approved reference, extract only that panel's torn paper scraps, labels, thin tapes, frame edges, floral cutouts, doodles, tickets and film borders onto a truly transparent portrait layer. Preserve existing placement and materials, remove all lettering, clear photograph areas. Use selected cropped material fragments to reconstruct the reference positions as separate layers.",
+    "assets": [
+      "veira-site/assets/dream-boards/reference-overlay-1.png",
+      "veira-site/assets/dream-boards/reference-overlay-2.png",
+      "veira-site/assets/dream-boards/reference-overlay-3.png",
+      "veira-site/assets/dream-boards/reference-overlay-4.png",
+      "veira-site/assets/dream-boards/reference-overlay-5.png",
+      "veira-site/assets/dream-boards/reference-overlay-6.png",
+      "veira-site/assets/dream-boards/reference-overlay-7.png",
+      "veira-site/assets/dream-boards/reference-overlay-8.png",
+      "veira-site/assets/dream-boards/reference-overlay-9.png"
+    ]
+  },
+  "fidelity": "Editable reconstruction with new photographic sources. Not a pixel-identical decomposition of the flattened approval image.",
+  "verification": "work/capture/dream-nine-check.cjs (workspace QA harness); real-application captures in outputs/dream-nine."
+}
