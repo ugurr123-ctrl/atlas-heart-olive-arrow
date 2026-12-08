@@ -403,6 +403,8 @@ html.veira-day-mode .veira-gallery-tabs button[aria-pressed=true] {background:#f
 .veira-easy-editor button:focus-visible,.veira-easy-editor input:focus-visible,.veira-easy-editor textarea:focus-visible {outline:2px solid var(--workspace-accent);outline-offset:3px;}
 .veira-easy-editor button .material-symbols-outlined {font-size:19px;vertical-align:middle;margin-right:4px;}
 .veira-easy-editor .veira-editor-save,.veira-editor-add-photos {background:var(--workspace-accent);color:#241a00;}
+.veira-editor-save-footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--workspace-border);}
+.veira-easy-editor .veira-editor-save-footer .veira-editor-save{display:block;width:100%;min-height:60px;padding:16px 24px;border-radius:14px;font-size:1rem;font-weight:700;}
 .veira-editor-back {color:var(--workspace-muted);}
 .veira-editor-commit > button:last-child {border:1px solid var(--workspace-border);}
 .veira-editor-intro {padding:18px 0 16px;}

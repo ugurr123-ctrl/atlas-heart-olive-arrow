@@ -241,7 +241,7 @@ function BoardEditor(props) {
  return (0,e.jsxs)('section',{className:'veira-board veira-easy-editor',children:[
   (0,e.jsxs)('header',{className:'veira-editor-bar',children:[
    (0,e.jsxs)('button',{type:'button',disabled:locked,onClick:()=>{if(save())onBack()},className:'veira-editor-back',children:[icon('arrow_back'),'Kaydet ve dön']}),
-   (0,e.jsxs)('div',{className:'veira-editor-commit',children:[(0,e.jsx)('button',{type:'button',disabled:locked,onClick:save,className:'veira-editor-save',children:saved?'Kaydedildi':'Panoyu kaydet'}),(0,e.jsxs)('button',{type:'button',disabled:locked,onClick:onExport,children:[icon('ios_share'),exporting?'Hazırlanıyor…':'PNG indir']})]})
+   (0,e.jsxs)('div',{className:'veira-editor-commit',children:[(0,e.jsxs)('button',{type:'button',disabled:locked,onClick:onExport,children:[icon('ios_share'),exporting?'Hazırlanıyor…':'PNG indir']})]})
   ]}),
   (0,e.jsxs)('div',{className:'veira-editor-intro',children:[(0,e.jsx)('h2',{children:'Hayallerine yer aç'}),(0,e.jsx)('p',{children:format.label+' · '+format.width+' × '+format.height}),(0,e.jsx)('p',{children:template.artwork?'Bu görselin tasarımı aynen korunur. Üzerine kendi fotoğraf, yazı ve etiketlerini ekleyebilirsin; görselin içindeki parçalar ayrı düzenlenmez.':'Fotoğraflarını yerleştir, niyetini yaz ve panonu kendine ait yap.'}),(template.artwork||template.layeredLife)&&(0,e.jsx)('button',{type:'button',onClick:props.onOriginalSize,children:template.dreamIndex===undefined?'Özgün boyutu kullan · 1199 × 1312':'Özgün boyutu kullan · 1080 × 1350'})]}),
   (0,e.jsx)('input',{ref:fileInput,type:'file',accept:'image/*',className:'hidden',onChange:event=>{onFile(event.target.files?.[0]);event.target.value=''}}),
@@ -284,7 +284,8 @@ function BoardEditor(props) {
      (0,e.jsxs)('button',{type:'button',disabled:!history.length,onClick:()=>{const previous=history[history.length-1];setLayers(previous);setHistory(items=>items.slice(0,-1));setSelected(null)},children:[icon('undo'),'Öğe değişikliğini geri al']})
     ]})
    ]})
-  ]})
+  ]}),
+  (0,e.jsx)('footer',{className:'veira-editor-save-footer',children:(0,e.jsx)('button',{type:'button',disabled:locked,onClick:save,className:'veira-editor-save',children:saved?'Kaydedildi':'Panoyu kaydet'})})
  ]});
 }
 
