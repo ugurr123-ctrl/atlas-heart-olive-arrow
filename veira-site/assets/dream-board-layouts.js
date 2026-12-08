@@ -25,16 +25,15 @@ noteSpecs[6]=noteSpecs[6].slice(0,5);
 noteSpecs[7]=noteSpecs[7].slice(0,5);
 noteSpecs[8]=noteSpecs[8].slice(0,5);
 function notesFor(index){return noteSpecs[index].map(([x,y,w,h,angle,value],n)=>({key:['headline','tape','quote','note3','note4','note5'][n],label:['Üst not','İkinci not','Üçüncü not','Dördüncü not','Beşinci not','Alt not'][n],value,x:Math.max(w/2+2,Math.min(98-w/2,x)),y:Math.max(h/2+1,Math.min(99-h/2,y)),w,h,angle,size:index===2?4.3:3.9,serif:index===2,color:palettes[index][2]}));}
-function rippedRect(x,y,w,h,seed){const points=[];const steps=16;for(let k=0;k<=steps;k++)points.push([x+w*k/steps,y+(k%3===0?2:0)+(k*seed%5)]);for(let k=steps;k>=0;k--)points.push([x+w*k/steps,y+h-(k%3===1?2:0)-(k*(seed+1)%5)]);return points.map(p=>p.join(',')).join(' ');}
-function overlayFor(d,ratio=.8){const height=1000/ratio,unit=height/100;const shapes=[];const color=d.paper;for(const [i,tile] of d.tiles.entries()){
- const x=tile.x*10,y=tile.y*unit,w=tile.w*10,h=tile.h*unit;
- // Real frame geometry stays above each replaceable photograph.
- if([1,3,6,9,12,15].includes(i))shapes.push(`<rect x="${x-w*.17}" y="${y-h/2-4}" width="${w*.34}" height="14" fill="${d.accent}" opacity=".72" transform="rotate(${i%2?7:-9} ${x} ${y-h/2})"/>`);
- }
- if(!d.materials?.length)d.texts.forEach((note,i)=>{const w=note.w*10+20,h=note.h*unit+8,x=note.x*10,y=note.y*unit;const fill=d.index===6&&i%2===0?'#f7d567':d.index===1&&i%2?'#e9bdc5':color;shapes.push(`<g transform="translate(${x} ${y}) rotate(${note.angle})"><polygon points="${rippedRect(-w/2,-h/2,w,h,i+3)}" fill="#302820" opacity=".12" transform="translate(0 4)"/><polygon points="${rippedRect(-w/2,-h/2,w,h,i+3)}" fill="${fill}"/><path d="M ${-w/2+5} ${-h/2+4} L ${w/2-4} ${-h/2+3}" stroke="#fff" opacity=".5" stroke-width="2"/></g>`);});
- return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="${height}" viewBox="0 0 1000 ${height}" preserveAspectRatio="none">${shapes.join('')}</svg>`);
-}
-export const dreamDesigns=names.map((name,index)=>{const [background,paper,ink,accent]=palettes[index];const [w,h]=atlasSizes[index];const photos=Array.from({length:16},(_,n)=>'/assets/dream-boards/photos-'+(index+1)+'.png#crop='+[Math.round(n%4*w/4),Math.round(Math.floor(n/4)*h/4),Math.round(w/4),Math.round(h/4)].join(','));const d={index,name,background,paper,ink,accent,ratio:.8,tiles:referenceTiles(index),texts:notesFor(index),photos,fill:true,framed:[1,5,7].includes(index)};d.materials=materialLayers(index,d.texts);d.texts.forEach((note,n)=>note.bakedHeart=paperSources[index]?.[n]?.[5]===true);d.overlay=overlayFor(d);return d;});
-const overlays=new Map();
-export function dreamDesign(template,ratio){const d=dreamDesigns.find(d=>d.index===template.dreamIndex);if(!d||!ratio)return d;const key=d.index+':'+ratio;if(!overlays.has(key)){const adapted={...d};if(ratio>1.4){const rows=[[16,18,16,17,18,15],[21,18,23,20,18],[18,22,19,22,19]];adapted.tiles=rows.flatMap((widths,row)=>{let left=0;return widths.map((width,n)=>{const tile={x:left+width/2,y:row*33.3+16.7,w:width+1,h:34,angle:((n+d.index)%3-1)*.6};left+=width;return tile;});});}adapted.overlay=ratio>1.4?overlayFor(adapted,ratio):d.overlay;overlays.set(key,adapted);};return overlays.get(key);}
+export const dreamDesigns=names.map((name,index)=>{
+ const [background,paper,ink,accent]=palettes[index],[w,h]=atlasSizes[index];
+ const photos=Array.from({length:16},(_,n)=>'/assets/dream-boards/photos-'+(index+1)+'.png#crop='+[Math.round(n%4*w/4),Math.round(Math.floor(n/4)*h/4),Math.round(w/4),Math.round(h/4)].join(','));
+ const texts=notesFor(index).map((note,n)=>{const box=paperSources[index][n];if(index===0&&n===4)return note;return {...note,x:box[0]+box[2]/2-(box[5]?box[2]*.06:0),y:box[1]+box[3]/2,w:box[2]*(box[5]? .70:.86),h:box[3]*.8,angle:box[4]||note.angle,bakedHeart:box[5]===true};});
+ // The complete approved material PNG is required. Fragment-only crops omitted film frames, foliage and hearts.
+ const d={index,name,background,paper,ink,accent,ratio:.8,tiles:referenceTiles(index),texts,photos,fill:true,framed:false,overlay:'/assets/dream-boards/reference-overlay-'+(index+1)+'.png',materials:[]};
+ // The natural panel has one additional editable note, beyond the five papers in its material sheet.
+ if(index===0)d.materials=materialLayers(index,notesFor(index)).filter((_,n)=>n===4);
+ return d;
+});
+export function dreamDesign(template){return dreamDesigns.find(d=>d.index===template.dreamIndex);}
 export function dreamTemplates(base){return dreamDesigns.map(d=>({...base,id:'dream-layered-'+(d.index+1),num:'#0',name:d.name,desc:'16 fotoğraf · '+d.texts.length+' değiştirilebilir not',badge:'Katmanlı kolaj',layout:'collage',layeredLife:true,dreamIndex:d.index,paper:d.background,ink:d.ink,headline:d.texts[0].value,tape:d.texts[1]?.value??'',quote:d.texts[2]?.value??'',imgs:d.photos,thumbnails:d.photos}));}

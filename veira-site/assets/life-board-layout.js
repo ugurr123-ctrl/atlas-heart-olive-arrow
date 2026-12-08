@@ -25,5 +25,7 @@ export const lifeTexts=[
 ];
 export function lifeFit(width,height){const ratio=width/height;const w=ratio>lifeRatio?height*lifeRatio:width;const h=w/lifeRatio;return {x:(width-w)/2,y:(height-h)/2,width:w,height:h};}
 
-export function layeredDesign(template,ratio){return dreamDesign(template,ratio)??{photos:lifePhotos,tiles:lifeTiles,texts:lifeTexts,overlay:lifeOverlay,background:'#f6e8cc',fill:false};}
-export function layeredFit(template,width,height){return dreamDesign(template)?{x:0,y:0,width,height}:lifeFit(width,height);}
+export function layeredDesign(template,ratio){return dreamDesign(template,ratio)??{photos:lifePhotos,tiles:lifeTiles,texts:lifeTexts,overlay:lifeOverlay,background:'#f6e8cc',fill:true};}
+export function layeredFit(template,width,height){return {x:0,y:0,width,height};}
+
+export function layeredTextSize(item,value){const longest=Math.max(1,...String(value??" ").split(/\s+/).map(word=>Array.from(word).length));return Math.min(item.size,item.w/(longest*(item.serif?.66:.58)));}

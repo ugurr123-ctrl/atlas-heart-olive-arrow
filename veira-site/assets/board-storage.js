@@ -1,4 +1,4 @@
-import {layeredDesign,layeredFit} from './life-board-layout.js';
+import {layeredDesign,layeredFit,layeredTextSize} from './life-board-layout.js';
 const boardPrefix = "veira_board_v1_";
 
 export function listBoards(storage) {
@@ -215,7 +215,7 @@ async function drawLifeBoard(context,template,slots,text,width,height){
   const raw=item.key==='headline'?text.headline:item.key==='tape'?text.tape:item.key==='quote'?text.quote:text.paperTexts?.[item.key]??item.value;
   const value=item.bakedHeart&&raw===item.value?raw.replace(/♡/g,'').trim():raw;
   if(!value)continue;
-  const size=design.fill?Math.min(w*item.size/100,h*item.h/100/Math.max(1,String(value).split("\n").length)/1.1):w*item.size/100,maxWidth=w*item.w/100,lineHeight=size*(item.serif?1.08:1.02);
+  const size=design.fill?Math.min(w*layeredTextSize(item,value)/100,h*item.h/100/Math.max(1,String(value).split("\n").length)/1.1):w*item.size/100,maxWidth=w*item.w/100,lineHeight=size*(item.serif?1.08:1.02);
   context.save();context.translate(w*item.x/100,h*item.y/100);context.rotate(item.angle*Math.PI/180);
   context.font=(item.serif?(template.dreamIndex===2?'700 ':'400 '):'500 ')+size+'px '+(item.serif?'Georgia':'VeiraHand');
   context.fillStyle=item.color??'#302c13';context.textAlign='center';context.textBaseline='middle';

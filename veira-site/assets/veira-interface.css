@@ -502,3 +502,7 @@ html.veira-day-mode .veira-editor-remove {color:#9b3028;}
 .veira-life-heading{font-family:Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.025em;}
 .veira-life-photo.veira-photo-selected{outline:3px solid #b48e35;outline-offset:-3px;}
 .veira-life-framed:after{content:"";position:absolute;inset:0;pointer-events:none;border:.35cqw solid var(--frame-color,#f3e9d8);}
+.veira-editor-preview-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;color:var(--workspace-muted);font-size:.75rem;}
+.veira-editor-preview-heading button{border:1px solid var(--workspace-border);color:var(--workspace-ink);}
+.veira-editor-large-preview .veira-editor-canvas{width:100%;max-width:640px;}
+@media(max-width:759px){.veira-editor-large-preview .veira-editor-canvas-area{position:relative;top:auto;z-index:auto;}.veira-editor-large-preview .veira-editor-panel{scroll-margin-top:calc(5rem + env(safe-area-inset-top));}}
